@@ -31,6 +31,7 @@
   .frame{
     position:fixed;
     inset:clamp(12px,2.2vw,22px);
+    top:calc(clamp(12px,2.2vw,22px) + 1.6rem);
     border:1.5px solid var(--ink);
     pointer-events:none;
     z-index:1;
@@ -79,10 +80,17 @@
     animation:fade 1s ease forwards .7s;
   }
 
+  .ctas{
+    margin-top:clamp(2.6rem,6vw,3.6rem);
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
   .cta{
     --pad:1.05rem;
     display:inline-block;
-    margin-top:clamp(2.6rem,6vw,3.6rem);
+    min-width:15.5rem;
     font-family:'Anton',sans-serif;
     font-size:clamp(1.05rem,2.6vw,1.4rem);
     letter-spacing:.14em;
@@ -112,6 +120,12 @@
   .cta:hover{color:var(--ink)}
   .cta:hover::before{transform:translateY(0)}
   .cta:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  /* second button: outlined, fills white on hover */
+  .cta.alt{color:var(--ink);background:var(--paper);animation-delay:1.15s}
+  .cta.alt::before{background:var(--ink)}
+  .cta.alt:hover{color:var(--paper)}
+  .cta .new{position:absolute;top:0;right:0;font-family:'Archivo',sans-serif;font-size:.5rem;letter-spacing:.24em;padding:.3rem .45rem;background:var(--ink);color:var(--paper);border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+  .preview{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--ink);color:var(--paper);text-align:center;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;padding:.5rem}
 
   @keyframes rise{to{opacity:1;transform:translateY(0)}}
   @keyframes fade{to{opacity:1}}
@@ -126,12 +140,16 @@
 </style>
 </head>
 <body>
+  <div class="preview">Preview for Scott · Not live yet</div>
   <div class="frame" aria-hidden="true"></div>
 
   <main>
     <img class="logo" src="logo.png" alt="NutterJuck Lures logo">
     <p class="tagline">Simple but done well</p>
-    <a class="cta" href="products.html">Shop the Lures</a>
+    <div class="ctas">
+      <a class="cta" href="products.html">Shop the Lures</a>
+      <a class="cta alt" href="merch.html">Shop the Merch<span class="new">New</span></a>
+    </div>
   </main>
 </body>
 </html>

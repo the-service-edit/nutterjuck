@@ -124,6 +124,9 @@
   @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:560px){
     .grid{grid-template-columns:1fr}
+    .nav{gap:.85rem}
+    .back{letter-spacing:.14em}
+    .cart{letter-spacing:.14em;padding:.5rem .6rem;white-space:nowrap}
     .wordmark span{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -136,7 +139,8 @@
       <span>NutterJuck Lures</span>
     </a>
     <nav class="nav">
-      <a class="back" href="index.html">← Home</a>
+      <a class="back" href="products.html" style="border-color:var(--ink)">Lures</a>
+      <a class="back" href="merch.html">Merch</a>
       <a class="back" href="contact.html">Contact</a>
       <button class="snipcart-checkout cart" aria-label="Open cart">
         Cart (<span class="snipcart-items-count">0</span>)
